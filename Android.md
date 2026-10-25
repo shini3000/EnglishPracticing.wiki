@@ -18,13 +18,14 @@ nombres de dominio de esta gu√≠a son ejemplos que debes reemplazar por los tuyos
 | Pr√°ctica B | Cinco bloques con pasos, cron√≥metros y accesos independientes |
 | Ejercicios orales B | Grabaci√≥n o texto escrito y revisi√≥n solicitada expl√≠citamente |
 | Pr√°ctica A y diagn√≥stico | Acceso a la llamada de cada modalidad |
+| Mi progreso | Resumen, aprendizaje, mÈtricas con gr·ficas, sesiones y actividad |
 | Interfaz | Fija en espa√±ol; elegir otro idioma nativo no cambia los men√∫s Android |
 
 Las preferencias y las revisiones guardadas utilizan la misma cuenta y base de
 datos que la web. La app todav√≠a no reproduce todas las pantallas de estad√≠sticas,
 consulta de historial diario, avatares y administraci√≥n de la web.
 
-La versi√≥n del cliente Android es **0.4.0**; no es un anuncio de publicaci√≥n de
+La versi√≥n del cliente Android es **0.5.0**; no es un anuncio de publicaci√≥n de
 una APK ni una versi√≥n nueva de las im√°genes Docker.
 
 ## 2. Preparar tus servicios
@@ -291,7 +292,7 @@ espa√±ol**, incluso al seleccionar English. El ingl√©s sigue fijo como idioma de
 | No se revisa el ejercicio | Servidor y proveedor de correcci√≥n configurados, tama√±o del audio/texto y cuotas. Conserva la respuesta para reintentar. |
 | Instalar una actualizaci√≥n falla por firma | Usa la misma firma de desarrollo. Desinstalar una APK anterior puede borrar datos locales y la sesi√≥n. |
 
-Se han comprobado compilaci√≥n debug/release, lint, seis pruebas unitarias y
+Se han comprobado compilaci√≥n debug/release, lint, nueve pruebas unitarias y
 pantallas en un emulador Android 11, adem√°s de acceso y guardado autenticado de
 preferencias. Siguen pendientes pruebas completas de voz, grabaci√≥n/revisi√≥n,
 reconexi√≥n, bater√≠a y rendimiento en un tel√©fono f√≠sico. No se garantiza ausencia
@@ -302,3 +303,30 @@ audios o transcripciones. Para detalles de diagn√≥stico consulta
 [Logs y soluci√≥n de problemas](Logs-y-solucion-de-problemas).
 
 [Volver al inicio](Home) ¬∑ [C√≥digo Android](https://github.com/shini3000/EnglishPracticing/tree/develop/movil/android)
+
+## Mi progreso
+
+Desde el inicio pulsa **Ver mi progreso**. Encontrar·s cinco pestaÒas:
+
+- **Resumen:** nivel estimado, totales, racha, fortalezas, prioridades y correcciones.
+- **Aprendizaje:** vocabulario y estructuras, evidencias, repasos y evoluciÛn por dÌa.
+- **MÈtricas:** valores, cambios y gr·ficas; expande una mÈtrica para ver sus mediciones.
+- **Sesiones:** llamadas con sus mÈtricas, devoluciÛn y correcciones.
+- **Actividad:** llamadas y ejercicios independientes, con transcripciÛn y revisiÛn guardadas.
+
+MÈtricas y Sesiones permiten filtrar todas las llamadas, las ˙ltimas 5 o 10,
+o los ˙ltimos 7 o 30 dÌas. Los totales, el nivel y la trayectoria global conservan
+su c·lculo general. Las mediciones ausentes no se convierten en cero ni se unen
+con una lÌnea a travÈs del hueco. Los ejercicios independientes aparecen en
+Actividad y no se cuentan como llamadas.
+
+El cliente solicita `GET /api/mobile-progress?window=all` (tambiÈn `last-5`,
+`last-10`, `week` o `month`) con la sesiÛn Clerk. El servidor determina la cuenta,
+consulta los mismos mÛdulos que la web y devuelve los datos en espaÒol. La
+peticiÛn no llama a proveedores de IA ni cambia registros. Requiere un backend
+con esta ruta: actualizar solo la APK no basta.
+
+No hay sondeo continuo: **Actualizar** vuelve a consultar. Si falla la conexiÛn
+se conservan los ˙ltimos datos cargados y se muestra el error. Aprendizaje y
+Actividad avisan cuando su consulta no est· disponible. Cambiar de cuenta borra
+el progreso cargado de la anterior.
