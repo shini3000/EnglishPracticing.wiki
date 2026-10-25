@@ -119,3 +119,12 @@ el tutor como en Gimnasia temporal. Para preguntar en otro idioma, usa el chat d
 texto de la llamada con el tutor. El idioma nativo de las explicaciones no cambia.
 Esto orienta el reconocimiento a inglés; no detecta ni rechaza de forma infalible
 el audio hablado en otro idioma.
+
+## Recorrido en la app Android
+
+En **Práctica B → Ver los cinco bloques** están los mismos cinco bloques y tiempos.
+Gimnasia temporal y agilidad admiten grabación o texto con revisión escrita; el
+input es autoguiado y los otros dos bloques abren una llamada con el tutor.
+La interfaz Android es nativa y no utiliza las rutas del navegador descritas arriba.
+Consulta [Android](Android#10-utilizar-práctica-b-perfil-y-preferencias) para los pasos,
+los permisos y el comportamiento del audio al ocultar la app.

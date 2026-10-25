@@ -2,6 +2,7 @@
 
 - [Inicio](Home)
 - [Instalación](Instalacion)
+- [Android · tu APK personal](Android)
 - [Configuración y cuentas](Configuracion-y-cuentas)
 - [Práctica A y diagnóstico](Practica-A-y-diagnostico)
 - [Práctica B](Practica-B)

@@ -53,3 +53,27 @@ solo el consumo de API ni acelera las consultas a la base de datos.
 
 
 Consulta [Práctica B](Practica-B) para navegación de bloques e [Historial de correcciones](Historial-de-correcciones) para el espacio de revisión.
+
+## Cliente Android nativo
+
+```mermaid
+flowchart LR
+    A[Android] -->|Sesión Clerk y HTTPS| API[API Next.js]
+    API -->|Token de sala| A
+    A <-->|Audio| LK[LiveKit]
+    LK <--> AG[Agente Python]
+    API --> DB[(PostgreSQL)]
+    AG --> DB
+    AG --> IA[Proveedores de IA y voz]
+```
+
+`movil/android` utiliza Kotlin y Jetpack Compose, sin WebView. Clerk gestiona la
+sesión en el teléfono; el cliente envía su token Bearer por HTTPS a las rutas
+móviles explícitas de Next.js. La API valida la identidad y entrega el acceso
+LiveKit. El worker Python y las claves de proveedores permanecen en el servidor.
+
+La misma API conserva preferencias y revisiones por cuenta para web y Android.
+El despliegue móvil puede publicar únicamente `/api/*` con Caddy y mantener
+internas las páginas web. La interfaz Android está fija en español; su idioma de
+recursos es independiente de la preferencia de explicaciones. Consulta
+[Android](Android) para el despliegue y la compilación de cada APK personal.

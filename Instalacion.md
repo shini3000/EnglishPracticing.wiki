@@ -1,5 +1,8 @@
 # Instalación y ejecución local
 
+Para la app nativa, consulta [Android: configurar y compilar tu APK personal](Android).
+Los pasos de esta página preparan la web y el agente.
+
 ## Requisitos
 
 - Python 3.13.

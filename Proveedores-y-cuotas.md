@@ -2,6 +2,58 @@
 
 Los identificadores siguientes reflejan la configuración del proyecto, no un catálogo actualizado ni una garantía de disponibilidad. Comprueba el acceso de tu cuenta antes de cambiar de modelo.
 
+## Selección independiente por función
+
+La compatibilidad depende de la función, no solo del proveedor seleccionado:
+
+| Función | Implementación disponible | Configuración |
+|---|---|---|
+| Conversación del tutor | Groq, Google Gemini o DeepSeek | `LLM_PROVIDER=groq`, `google` o `deepseek` en el agente |
+| Evaluación final de la llamada | Groq, Google Gemini o DeepSeek | `GRADING_PROVIDER=groq`, `google` o `deepseek` en el agente |
+| Transcripción en inglés | Whisper mediante Groq | `GROQ_API_KEY` y `STT_MODEL` en el agente |
+| Correcciones durante la llamada | Groq, Google Gemini o DeepSeek | `CORRECTION_PROVIDER` y, opcionalmente, `CORRECTION_MODEL` en el agente |
+| Revisión escrita de bloques 1 y 4 de práctica B | Groq, Google Gemini o DeepSeek desde Next.js | `CORRECTION_PROVIDER` y, opcionalmente, `CORRECTION_MODEL` en el entorno web |
+| Síntesis de voz del tutor | Edge TTS | Voces configuradas en el agente; sin clave adicional |
+| Búsqueda web | Tavily | `TAVILY_API_KEY` en el agente |
+| Transporte de audio | LiveKit Cloud o servidor propio | Las mismas credenciales LiveKit en agente y web |
+
+Cada función se selecciona por separado. Por ejemplo:
+
+```dotenv
+# .env del agente
+LLM_PROVIDER=deepseek
+CORRECTION_PROVIDER=groq
+CORRECTION_MODEL=openai/gpt-oss-20b
+GRADING_PROVIDER=google
+GOOGLE_GRADING_MODEL=gemini-3-flash-preview
+```
+
+```dotenv
+# web/.env.local: corrector de ejercicios independientes
+CORRECTION_PROVIDER=groq
+CORRECTION_MODEL=openai/gpt-oss-20b
+GROQ_API_KEY=tu_clave_privada
+```
+
+Configura la clave de cada proveedor seleccionado en el proceso que lo utiliza.
+Para conversar se usa `LLM_MODEL`, `GOOGLE_LLM_MODEL` o `DEEPSEEK_LLM_MODEL`;
+para evaluar, `GRADING_MODEL`, `GOOGLE_GRADING_MODEL` o `DEEPSEEK_GRADING_MODEL`.
+Reinicia agente y web tras modificar su entorno. No hay cambios de base de datos.
+
+En instalaciones anteriores, omitir `CORRECTION_PROVIDER` mantiene el corrector web
+en DeepSeek y las tarjetas de llamada en el modelo de conversación. Defínelo
+explícitamente en ambos entornos para separar las funciones. El corrector de llamada
+solo recibe una respuesta al solicitar revisión; no analiza cada fragmento de voz.
+
+Cambiar un proveedor no cambia los demás. No existe fallback automático entre
+proveedores. Un fallo deja la revisión pendiente, no una nota perfecta; el texto
+del ejercicio se conserva para reintentar. El caché distingue proveedor y modelo.
+Los presupuestos locales limitan el tamaño enviado sin recortar silenciosamente
+tu respuesta. No garantizan cuota ni acceso a todos los modelos de cada proveedor.
+
+Consulta la [guía técnica de proveedores](https://github.com/shini3000/EnglishPracticing/blob/develop/docs/ai-providers.md) para los valores
+predeterminados, límites y comportamiento de las correcciones en llamada.
+
 ## Conversación con DeepSeek V4.1 Flash
 
 La API oficial sirve V4.1 Flash mediante el identificador `deepseek-flash`.

@@ -37,7 +37,7 @@ Los modelos y valores disponibles se documentan en los archivos de ejemplo. `VIS
 
 ## Idiomas y perfil
 
-Desde **tu avatar de Clerk → Preferencias**, cada cuenta elige su idioma nativo: **Español** o
+En la **web**, desde **tu avatar de Clerk → Preferencias**, cada cuenta elige su idioma nativo: **Español** o
 **English**. Esa preferencia cambia la interfaz, los mensajes de Clerk y el idioma
 de las explicaciones del tutor. El idioma de aprendizaje permanece fijo en **inglés**;
 no tiene selector. El formulario se abre dentro de la ventana de cuenta de Clerk,
@@ -67,3 +67,16 @@ las traducciones, consulta [la guía de internacionalización](https://github.co
 Clerk gestiona el registro y las sesiones; la aplicación vincula cada cuenta a un UUID interno. Las consultas usan la identidad validada por el servidor, no un nombre ni un `learnerId` enviado por el navegador. No se requiere una lista manual de usuarios permitidos.
 
 La guía técnica de [autenticación y migración](https://github.com/shini3000/EnglishPracticing/blob/develop/docs/authentication.md) conserva los pasos de configuración, enlace seguro de historiales antiguos y límites de revocación. La [guía de internacionalización](https://github.com/shini3000/EnglishPracticing/blob/develop/web/i18n/README.md) describe cómo mantener los catálogos.
+
+## Perfil y preferencias en Android
+
+En la app nativa abre **Mi perfil → Preferencias**. La cuenta, seguridad y datos
+personales se gestionan con Clerk. El idioma nativo se guarda en el mismo perfil
+de servidor que usa la web, pero **no cambia la interfaz Android**, que permanece
+en español. Solo cambia las próximas explicaciones y correcciones. El inglés
+sigue fijo como idioma de práctica.
+
+El cliente carga las preferencias al abrirlas, permite reintentar y confirma el
+guardado únicamente tras la respuesta del servidor. La app requiere Native API
+en tu instancia Clerk. Consulta [la guía Android](Android) para configurar y
+compilar tu cliente sin poner secretos del servidor en la APK.

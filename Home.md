@@ -1,17 +1,19 @@
 # English Practicing · documentación
 
-Tutor de inglés con conversación por voz, correcciones escritas y aprendizaje progresivo por alumno. La interfaz y las explicaciones pueden estar en español o inglés; el idioma de aprendizaje permanece fijo en inglés.
+Tutor de inglés con conversación por voz, correcciones escritas y aprendizaje progresivo por alumno. Hay una versión web y una app nativa para Android. La interfaz web admite español o inglés; Android permanece en español. El idioma de aprendizaje es siempre inglés.
 
 ## Empieza aquí
 
 1. [Instalación y ejecución local](Instalacion).
 2. [Configuración, cuentas e idiomas](Configuracion-y-cuentas).
-3. Elige [Práctica A y diagnóstico](Practica-A-y-diagnostico) o [Práctica B](Practica-B).
+3. Para el teléfono: [configura y compila tu APK Android](Android).
+4. Elige [Práctica A y diagnóstico](Practica-A-y-diagnostico) o [Práctica B](Practica-B).
 
 ## Guías
 
 | Tema | Contenido |
 |---|---|
+| [Android](Android) | Servidor propio, SDK, APK personal, práctica B y perfil nativo |
 | [Progreso y aprendizaje](Progreso-y-aprendizaje) | Evidencias, vocabulario, estructuras, repasos y estadísticas |
 | [Historial de correcciones](Historial-de-correcciones) | Historial diario, búsqueda, controles y navegación de bloques |
 | [Proveedores y cuotas](Proveedores-y-cuotas) | Conversación, transcripción, evaluación y presupuestos locales |
